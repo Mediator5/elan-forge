@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import { Button, Marquee, PageHero } from '@/components/UI';
+import { Button, Marquee, PageHero, SectionHeading } from '@/components/UI';
+import { RouteCarousel, type RouteSlide } from '@/components/RouteCarousel';
 import { Reveal, Stagger, StaggerItem } from '@/components/Motion';
 import { CTABand } from '@/components/CTABand';
 import { IMG, ux } from '@/lib/images';
@@ -11,6 +12,37 @@ export const metadata: Metadata = {
   description:
     'An intentional weekly schedule for movement, growth, recovery, and connection at Élan Forge.',
 };
+
+const WALKS: RouteSlide[] = [
+  {
+    src: '/walks/walk-1.webp',
+    alt: 'Map of a walking route looping around the Capitol Reflecting Pool, showing 6.21 miles in 1:50:34',
+    title: 'Capitol Reflecting Pool Loop',
+    meta: 'A steady loop around the Capitol Reflecting Pool and Union Square before heading north along the Mall.',
+    stats: [
+      { label: 'Miles', value: '6.21' },
+      { label: 'Time', value: '1:50' },
+      { label: 'Avg mph', value: '3.4' },
+    ],
+  },
+  {
+    src: '/walks/walk-2.webp',
+    alt: 'Full route map from the Capitol to the Lincoln Memorial Reflecting Pool and around President\'s Park',
+    title: 'The Full Mall Circuit',
+    meta: 'From the Capitol to the Lincoln Memorial Reflecting Pool, around President\'s Park, and back down the National Mall.',
+  },
+  {
+    src: '/walks/walk-3.webp',
+    alt: 'Map of an out-and-back walk from the Capitol to the Lincoln Memorial, showing 5.36 miles in 1:36:26',
+    title: 'Capitol to Lincoln',
+    meta: 'An out-and-back along the length of the National Mall, end to end, at a conversational pace.',
+    stats: [
+      { label: 'Miles', value: '5.36' },
+      { label: 'Time', value: '1:36' },
+      { label: 'Avg mph', value: '3.3' },
+    ],
+  },
+];
 
 export default function SchedulePage() {
   return (
@@ -70,6 +102,23 @@ export default function SchedulePage() {
               <Button href="/join" variant="cream">
                 Reserve Your Spot
               </Button>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Community walks carousel */}
+      <section className="relative isolate overflow-hidden bg-forest-950 py-24 md:py-36 grain">
+        <div className="container-x">
+          <SectionHeading
+            eyebrow="On The Move"
+            title="Miles logged on the National Mall."
+            lede="Community walks are part of the rhythm. Here are a few of the routes we've covered together, from the Capitol to the Lincoln Memorial."
+            dark
+          />
+          <Reveal delay={0.15}>
+            <div className="mt-16">
+              <RouteCarousel slides={WALKS} />
             </div>
           </Reveal>
         </div>
